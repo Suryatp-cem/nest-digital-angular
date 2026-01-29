@@ -1,0 +1,32 @@
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Apiservice } from '../../apiservice';
+
+@Component({
+  selector: 'app-singleview',
+  imports: [],
+  templateUrl: './singleview.html',
+  styleUrl: './singleview.css',
+})
+export class Singleview {
+  singleProduct:any;
+  constructor(private route :ActivatedRoute,private apiservice:Apiservice,private cdr:ChangeDetectorRef){}
+
+  ngOnInit()
+  {
+    const
+    productid=this.route.snapshot.paramMap.get('titileid');
+
+    if(productid)
+    {
+      this.apiservice.getsingleProduct(productid).subscribe((data)=>{
+        this.singleProduct=data;
+        this.cdr.detectChanges;
+        console.log(data);
+
+      })
+
+    }
+  }
+
+}
